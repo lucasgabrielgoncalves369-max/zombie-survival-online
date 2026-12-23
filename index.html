@@ -22,15 +22,21 @@ const arsenal=[
 {name:'Arco',delay:.62,speed:610,life:1.5,dmg:3,n:1,spread:0,col:'#b8e99a'},
 {name:'Carabina',delay:.14,speed:570,life:1.2,dmg:1,n:1,spread:.025,col:'#f8df91'},
 {name:'Lança de pulso',delay:.8,speed:350,life:1.5,dmg:5,n:1,spread:0,col:'#c6a3ff'}];
+arsenal.push(
+{name:'Canhão sísmico',delay:1.1,speed:330,life:1.4,dmg:4,n:1,spread:0,col:'#e8b17a'},
+{name:'Prismático',delay:.8,speed:470,life:1.4,dmg:2,n:1,spread:0,col:'#d0a2ff'},
+{name:'Metralhadora orgânica',delay:.23,speed:520,life:1.2,dmg:1,n:1,spread:.06,col:'#a7dc83'},
+{name:'Gravitacional',delay:1.15,speed:310,life:1.4,dmg:3,n:1,spread:0,col:'#aa9fff'},
+{name:'Ricochete',delay:.65,speed:590,life:1.4,dmg:2,n:1,spread:0,col:'#6ce0d0'});
 for(const w of arsenal){w.delay*=0.72;w.dmg*=2;}
 let unlocked=new Set([0]);
 function unlockWeapon(){let pool=arsenal.map((_,i)=>i).filter(i=>!unlocked.has(i));if(!pool.length)pool=arsenal.map((_,i)=>i).filter(i=>i!==weapon);weapon=pool[Math.floor(Math.random()*pool.length)];unlocked.add(weapon);weaponNotice=4;fireCD=.3;kitSound();}
-function fireWeapon(){if(element>=0){fireElement();return;}let w=arsenal[weapon];for(let i=0;i<w.n;i++){let a=aim+(w.n>1?(i/(w.n-1)-.5)*w.spread:(Math.random()-.5)*w.spread);shots.push({x:player.x+Math.cos(a)*24,y:player.y+Math.sin(a)*24,vx:Math.cos(a)*w.speed,vy:Math.sin(a)*w.speed,life:w.life,dmg:w.dmg+damageBoost,kind:weapon});}fireCD=w.delay/rateBoost;flash=.09;if(weapon===3){tone(240,65,.17,.12,'triangle');}else if(weapon===5){tone(650,90,.28,.13,'sine');noise(.1,.1,900);}else{shotSound();if(weapon===1)noise(.15,.22,750);if(weapon===2)tone(90,24,.3,.2,'triangle');}}
+function fireWeapon(){if(element>=0){fireElement();return;}let w=arsenal[weapon];for(let i=0;i<w.n;i++){let a=aim+(w.n>1?(i/(w.n-1)-.5)*w.spread:(Math.random()-.5)*w.spread);shots.push({x:player.x+Math.cos(a)*24,y:player.y+Math.sin(a)*24,vx:Math.cos(a)*w.speed,vy:Math.sin(a)*w.speed,life:w.life,dmg:w.dmg+damageBoost,kind:weapon});}fireCD=w.delay/rateBoost;if(weapon===8)fireCD*=Math.max(.45,1-(weaponSpin||0)*.08);flash=.09;if(weapon===3){tone(240,65,.17,.12,'triangle');}else if(weapon===5){tone(650,90,.28,.13,'sine');noise(.1,.1,900);}else{shotSound();if(weapon===1)noise(.15,.22,750);if(weapon===2)tone(90,24,.3,.2,'triangle');}}
 function drawWeapon(){if(weapon===3){ctx.strokeStyle='#b98b54';ctx.lineWidth=3;ctx.beginPath();ctx.arc(20,0,15,-1.1,1.1);ctx.stroke();ctx.strokeStyle='#e4d9ba';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(26.8,-13.4);ctx.lineTo(26.8,13.4);ctx.stroke();rect(14,-1,20,2,'#b8c6a4');return;}let len=weapon===2?26:weapon===1?22:weapon===4?19:21;round(10,-5,len,10,2,'#202a31');round(13,-3,len-2,5,1,weapon===5?'#9b6bd3':'#71818a');rect(15,-3,len-5,1,'#d5e0de');if(weapon===2||weapon===4){round(16,-8,11,4,1,'#39464e');rect(19,-8,4,2,'#88c5dc');}if(weapon===1){rect(17,3,12,4,'#8b5d39');}if(weapon===5){circle(27,0,5,'#b87dff');circle(27,0,2,'#f0d7ff');}}
 function drawProjectile(s){let k=s.kind||0,w=arsenal[k];if(k===3){rect(-15,-1,23,2,'#d2c2a0');rect(-13,-3,5,6,'#85bd7e');circle(7,0,2,'#e5edcf');}else{round(-13,-2,15,4,2,w.col+'77');circle(0,0,k===5?6:4,w.col);circle(1,0,2,'#fff2d5');}}
-function reset(){ enemyShots=[]; hazards=[]; bossFans=[];  weapon=0; weaponNotice=0; unlocked=new Set([0]);  medPointers.clear(); zoneLast=0;zoneNotice=0;allies=[]; crates=[]; xp=0; rank=1; points=0; element=-1;elementLv=0;rateBoost=1;damageBoost=0;moveBoost=0; cooldown=0; crateTimer=12; allyKills=0; power=1; speedBoost=1; healBoost=1; nextRank=10;boss=null;bossWave=0;bossKills=0;bossNotice=0;fx=[];flash=0;wave=1;waveNotice=0;eliteCount=0;player={x:0,y:0};enemy=[];shots=[];kits=[{x:110,y:0}];blocks=[];t=0;kills=0;hp=100;stock=0;spawn=.6;fireCD=0;aim=0;worldSeed=Math.random()*10000;lastGrowl=-10;clearInput();mode='play';$('overlay').hidden=true;audioReady();hud()}
+function reset(){weaponSpin=0;eventTime=0;eventName="";eventEnd=0;eventHorde="";eventHazardCD=0;playerSlow=0; enemyShots=[]; hazards=[]; bossFans=[];  weapon=0; weaponNotice=0; unlocked=new Set([0]);  medPointers.clear(); zoneLast=0;zoneNotice=0;allies=[]; crates=[]; xp=0; rank=1; points=0; element=-1;elementLv=0;rateBoost=1;damageBoost=0;moveBoost=0; cooldown=0; crateTimer=12; allyKills=0; power=1; speedBoost=1; healBoost=1; nextRank=10;boss=null;bossWave=0;bossKills=0;bossNotice=0;fx=[];flash=0;wave=1;waveNotice=0;eliteCount=0;player={x:0,y:0};enemy=[];shots=[];kits=[{x:110,y:0}];blocks=[];t=0;kills=0;hp=100;stock=0;spawn=.6;fireCD=0;aim=0;worldSeed=Math.random()*10000;lastGrowl=-10;clearInput();mode='play';$('overlay').hidden=true;audioReady();hud()}
 function clearInput(){move={x:0,y:0};fire=false;joyId=null;fireId=null;$('knob').style.transform='';$('fireKnob').style.transform='';$('fire').classList.remove('active')}
-function menu(kind){mode=kind;clearInput();$('overlay').hidden=false;let p=$('panel');if(kind==='menu')p.innerHTML='<h1>Zombie Survival</h1><small>Versão 9.0 · Chefes</small><p>Sobreviva à cidade e recolha kits médicos. Recorde: '+best+' eliminações.</p><button class="primary" data-a="play">Jogar sozinho</button><button data-a="create">Criar sala</button><button data-a="join">Entrar em sala</button><button data-a="controls">Controles</button><button data-a="settings">Configurações</button>';if(kind==='pause')p.innerHTML='<h1>Jogo pausado</h1><button class="primary" data-a="resume">Continuar</button><button data-a="play">Reiniciar</button><button data-a="menu">Menu principal</button>';if(kind==='over')p.innerHTML='<h1>Fim de jogo</h1><p>Tempo: '+Math.floor(t)+'s · Eliminações: '+kills+' · Chefes: '+bossKills+'</p><button class="primary" data-a="play">Jogar novamente</button><button data-a="menu">Menu principal</button>';if(kind==='controls')p.innerHTML='<h1>Controles</h1><p>Zumbis lançam poderes com rastros: orbes, feixes e explosões de área sinalizadas. Desvie das marcas no chão. Os zumbis podem circular, se espalhar e contornar obstáculos. A cada 30 segundos começa uma nova onda. Zumbis rápidos aparecem na onda 2 e elites na onda 3. Zumbis comuns começam com 8 de vida, corredores 12 e elites 18. A vida dobra a cada chefe derrotado. Os não verdes exibem barra de vida. A cada 5 ondas surge um chefe roxo com barra de vida. Todos os outros zumbis desaparecem durante o duelo. O chefe usa investida sinalizada, cone, impactos múltiplos e rajada radial. O chefe tem 600 de vida no primeiro encontro e ganha 100 a cada encontro seguinte. Verde: comum. Amarelo: corredor. Vermelho: elite. Use o joystick esquerdo para andar. Arraste o joystick direito para mirar em qualquer direção e segure para atirar. Solte para parar de atirar. Pegue kits e caixas passando por cima. Você pode carregar e usar quantos kits quiser. Cada kit recupera 35 de vida. No online, aproxime-se do colega caído e use Reviver colega: custa um kit e recupera 35 de vida. Cada chefe derrotado libera uma arma aleatória, equipada automaticamente. Peça ajuda para receber um aliado temporário. Ganhe XP eliminando inimigos e recolhendo caixas; use os pontos em Melhorias.</p><button data-a="menu">Voltar</button>';if(kind==='settings')p.innerHTML='<h1>Configurações</h1><button data-a="sound">Som: '+(sound?'ligado':'desligado')+'</button><button data-a="screen">Tela: '+['auto','vertical','horizontal'][screen]+'</button><button data-a="menu">Voltar</button>'}
+function menu(kind){mode=kind;clearInput();$('overlay').hidden=false;let p=$('panel');if(kind==='menu')p.innerHTML='<h1>Zombie Survival</h1><small>Versão 8.9 · Progressão</small><p>Sobreviva à cidade e recolha kits médicos. Recorde: '+best+' eliminações.</p><button class="primary" data-a="play">Jogar sozinho</button><button data-a="create">Criar sala</button><button data-a="join">Entrar em sala</button><button data-a="controls">Controles</button><button data-a="settings">Configurações</button>';if(kind==='pause')p.innerHTML='<h1>Jogo pausado</h1><button class="primary" data-a="resume">Continuar</button><button data-a="play">Reiniciar</button><button data-a="menu">Menu principal</button>';if(kind==='over')p.innerHTML='<h1>Fim de jogo</h1><p>Tempo: '+Math.floor(t)+'s · Eliminações: '+kills+' · Chefes: '+bossKills+'</p><button class="primary" data-a="play">Jogar novamente</button><button data-a="menu">Menu principal</button>';if(kind==='controls')p.innerHTML='<h1>Controles</h1><p>Zumbis lançam poderes com rastros: orbes, feixes e explosões de área sinalizadas. Desvie das marcas no chão. Os zumbis podem circular, se espalhar e contornar obstáculos. A cada 30 segundos começa uma nova onda. Eventos aleatórios a partir da onda 4: apagão, chuva ácida, suprimentos e tempestade elétrica. Hordas especiais após a onda 6. Especiais: congelante na onda 6, mutante na 11, guardião na 16, explosivo na 21, invocador na 26 e sombrio na 31. Eles continuam aparecendo nas ondas seguintes. Zumbis rápidos aparecem na onda 2 e elites na onda 3. Zumbis comuns começam com 8 de vida, corredores 12 e elites 18. A vida dobra a cada chefe derrotado. Os não verdes exibem barra de vida. A cada 5 ondas surge um chefe roxo com barra de vida. Todos os outros zumbis desaparecem durante o duelo. O chefe tem 600 de vida no primeiro encontro e ganha 100 a cada encontro seguinte. Verde: comum. Amarelo: corredor. Vermelho: elite. Use o joystick esquerdo para andar. Arraste o joystick direito para mirar em qualquer direção e segure para atirar. Solte para parar de atirar. Pegue kits e caixas passando por cima. Você pode carregar e usar quantos kits quiser. Cada kit recupera 35 de vida. No online, aproxime-se do colega caído e use Reviver colega: custa um kit e recupera 35 de vida. Cada chefe derrotado libera uma arma aleatória, equipada automaticamente. Novas armas: sísmica (área), prismática (divide o dano), orgânica (acelera), gravitacional (atrai) e ricochete (atinge outro alvo). Peça ajuda para receber um aliado temporário. Ganhe XP eliminando inimigos e recolhendo caixas; use os pontos em Melhorias.</p><button data-a="menu">Voltar</button>';if(kind==='settings')p.innerHTML='<h1>Configurações</h1><button data-a="sound">Som: '+(sound?'ligado':'desligado')+'</button><button data-a="screen">Tela: '+['auto','vertical','horizontal'][screen]+'</button><button data-a="menu">Voltar</button>'}
 $('panel').onclick=e=>{let a=e.target.dataset.a;if(a&&a.startsWith('up:')){buy(a.slice(3));return;}if(a==='backplay'){mode='play';$('overlay').hidden=true;last=0;return;}if(a==='create'){onlineCreate();return;}else if(a==='join'){onlineJoinForm();return;}else if(a==='play'){onlineLeave();reset();}else if(a==='resume'){mode='play';$('overlay').hidden=true;last=0}else if(a==='sound'){sound=!sound;hud();menu('settings')}else if(a==='screen'){rotate();menu('settings')}else if(a){if(a==='menu')onlineLeave();menu(a)}};
 function rotate(){screen=(screen+1)%3;document.body.classList.toggle('land',screen===2);$('screen').textContent='Tela: '+['auto','vertical','horizontal'][screen];resize()}
 function hud(){updateRevive();$('kills').textContent='KILLS: '+kills+' · Área '+(1+Math.floor(kills/20)); $('weaponLabel').textContent=arsenal[weapon].name+(element>=0?' · '+elements[element].name+' Nv.'+elementLv:'');$('hp').style.width=hp+'%';$('level').textContent='Onda: '+wave+' · Perigo: '+(1+Math.floor(t/25));$('clock').textContent='Tempo: '+Math.floor(t)+'s';$('med').textContent='✚ Curar ('+stock+' kits)';$('med').disabled=stock<=0||hp<=0;$('med').style.opacity=stock>0?'1':'.45';$('med').title=stock<=0?'Sem kits':hp>=100?'Vida cheia':'Usar kit para recuperar vida';$('hp').parentElement.setAttribute('aria-label','Vida: '+Math.ceil(hp)+' de 100');$('sound').textContent='Som: '+(sound?'ligado':'desligado');$('call').textContent=cooldown>0?'Ajuda: '+Math.ceil(cooldown)+'s':'☷ Pedir ajuda';$('call').disabled=onlineRole==='guest'||cooldown>0||allies.length>0;$('upgrade').textContent='★ Melhorias ('+points+')';$('upgrade').classList.toggle('ready',points>0); $('upgrade').disabled=!points||onlineRole==='guest'}
@@ -67,8 +73,8 @@ let boss=null, bossWave=0, bossKills=0, bossNotice=0, fx=[],flash=0, wave=1, wav
 try{best=Number(localStorage.getItem('zs_best')||0)}catch(e){}
 function saveBest(){best=Math.max(best,kills);try{localStorage.setItem('zs_best',best)}catch(e){}}
 function announceWave(){wave=1+Math.floor(t/30);waveNotice=2.5;beep(380,.14);if(wave%5===0&&!boss){bossWave=wave;bossNotice=3;let a=Math.random()*Math.PI*2,dist=Math.max(W,H)*.55+45;enemy=[];enemyShots=[];hazards=[];bossFans=[];spawn=2;let pos=safeSpawn(player.x+Math.cos(a)*dist,player.y+Math.sin(a)*dist,36)||safeSpawn(player.x+dist,player.y,36);if(!pos){bossWave=0;return;}boss={x:pos.x,y:pos.y,angle:0,type:'boss',hp:500+Math.floor(wave/5)*100,maxHp:500+Math.floor(wave/5)*100};enemy.push(boss);tone(85,40,.6,.13,'triangle');}}
-function update(dt){onlineHostStep(dt);weaponNotice=Math.max(0,weaponNotice-dt);t+=dt;let stage=Math.floor(kills/20);if(stage!==zoneLast){zoneLast=stage;zoneNotice=3;beep(480,.18);}zoneNotice=Math.max(0,zoneNotice-dt);updateSupport(dt);waveNotice=Math.max(0,waveNotice-dt);if(1+Math.floor(t/30)>wave)announceWave();flash=Math.max(0,flash-dt);fx=fx.filter(p=>(p.life-=dt)>0);for(let p of fx){p.x+=p.vx*dt;p.y+=p.vy*dt;}let speed=hp>0?125*speedBoost:0;blocks=obstacles(player.x,player.y);let nx=player.x+move.x*speed*dt,ny=player.y+move.y*speed*dt;if(!blocks.some(b=>hit(nx,player.y,12,b)))player.x=nx;if(!blocks.some(b=>hit(player.x,ny,12,b)))player.y=ny;fireCD-=dt;if(hp>0&&fire&&fireCD<=0){fireWeapon()}if(!boss)spawn-=dt;if(!boss&&spawn<=0&&enemy.length<Math.min(48,12+wave*3)){let a=Math.random()*6.283,dist=Math.max(W,H)*.55+40;let roll=Math.random(),type=wave>=3&&roll<.12?'elite':wave>=2&&roll<.34?'runner':'normal';let pos=safeSpawn(player.x+Math.cos(a)*dist,player.y+Math.sin(a)*dist,20);if(pos)enemy.push({x:pos.x,y:pos.y,angle:0,type,hp:(type==='elite'?18:type==='runner'?12:8)*2**bossKills,maxHp:(type==='elite'?18:type==='runner'?12:8)*2**bossKills});if(t-lastGrowl>2.5){zombieSound();lastGrowl=t}spawn=Math.max(.36,2.35/(1+(wave-1)*.18));if(Math.random()<.18&&kits.length<5){let k={x:player.x+Math.cos(a)*100,y:player.y+Math.sin(a)*100};if(!obstacles(k.x,k.y).some(b=>hit(k.x,k.y,18,b)))kits.push(k)}}
-for(let s of shots){s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;if(blocks.some(b=>hit(s.x,s.y,2,b)))s.life=0;for(let e of enemy){if(!e.dead&&s.life>0&&Math.hypot(e.x-s.x,e.y-s.y)<(e.type==='boss'?32:19)){s.life=0;if(s.el===0){let radius=30+14*s.lv;for(let i=0;i<16;i++){let a=i*Math.PI*2/16;fx.push({x:e.x,y:e.y,vx:Math.cos(a)*radius*3,vy:Math.sin(a)*radius*3,life:.32});}for(let other of enemy){if(!other.dead&&Math.hypot(other.x-e.x,other.y-e.y)<=radius)damageEnemy(other,s.dmg,s.el,s.lv);}}else damageEnemy(e,s.dmg,s.el,s.lv);break;}}}shots=shots.filter(s=>s.life>0);enemy=enemy.filter(e=>!e.dead);for(let e of enemy){let target=onlineRemoteTarget(e);let dx=target.x-e.x,dy=target.y-e.y,d=Math.hypot(dx,dy)||1;
+function update(dt){onlineHostStep(dt);weaponNotice=Math.max(0,weaponNotice-dt);t+=dt;let stage=Math.floor(kills/20);if(stage!==zoneLast){zoneLast=stage;zoneNotice=3;beep(480,.18);}zoneNotice=Math.max(0,zoneNotice-dt);updateSupport(dt);waveNotice=Math.max(0,waveNotice-dt);if(1+Math.floor(t/30)>wave)announceWave();flash=Math.max(0,flash-dt);fx=fx.filter(p=>(p.life-=dt)>0);for(let p of fx){p.x+=p.vx*dt;p.y+=p.vy*dt;}playerSlow=Math.max(0,playerSlow-dt);let speed=hp>0?125*speedBoost*(playerSlow>0?.65:1):0;blocks=obstacles(player.x,player.y);let nx=player.x+move.x*speed*dt,ny=player.y+move.y*speed*dt;if(!blocks.some(b=>hit(nx,player.y,12,b)))player.x=nx;if(!blocks.some(b=>hit(player.x,ny,12,b)))player.y=ny;fireCD-=dt;weaponSpin=fire?Math.min(8,weaponSpin+dt*3):0;if(hp>0&&fire&&fireCD<=0){fireWeapon()}if(!boss)spawn-=dt;if(!boss&&spawn<=0&&enemy.length<Math.min(48,12+wave*3)){let a=Math.random()*6.283,dist=Math.max(W,H)*.55+40;let roll=Math.random(),type=chooseHordeType(roll);let pos=safeSpawn(player.x+Math.cos(a)*dist,player.y+Math.sin(a)*dist,20);if(pos)enemy.push({x:pos.x,y:pos.y,angle:0,type,hp:specialHP(type)*2**bossKills,maxHp:specialHP(type)*2**bossKills});if(t-lastGrowl>2.5){zombieSound();lastGrowl=t}spawn=Math.max(.28,1.9/(1+(wave-1)*.18));if(Math.random()<.18&&kits.length<5){let k={x:player.x+Math.cos(a)*100,y:player.y+Math.sin(a)*100};if(!obstacles(k.x,k.y).some(b=>hit(k.x,k.y,18,b)))kits.push(k)}}
+for(let s of shots){s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;if(blocks.some(b=>hit(s.x,s.y,2,b)))s.life=0;for(let e of enemy){if(!e.dead&&s.life>0&&Math.hypot(e.x-s.x,e.y-s.y)<(e.type==='boss'?32:19)){s.life=0;if(s.kind===6||s.kind===9){let rad=s.kind===6?70:95;for(let o of enemy){if(o.dead)continue;let d=Math.hypot(o.x-e.x,o.y-e.y);if(d<rad){if(s.kind===9&&o.type!=='boss'){let nx=o.x+(e.x-o.x)*.28,ny=o.y+(e.y-o.y)*.28;if(!obstacles(nx,ny).some(b=>hit(nx,ny,18,b))){o.x=nx;o.y=ny;}}damageEnemy(o,s.dmg,s.el,s.lv);}}}else if(s.kind===7||s.kind===10){damageEnemy(e,s.dmg,s.el,s.lv);let targets=enemy.filter(o=>o!==e&&!o.dead&&Math.hypot(o.x-e.x,o.y-e.y)<180).sort((a,b)=>Math.hypot(a.x-e.x,a.y-e.y)-Math.hypot(b.x-e.x,b.y-e.y)).slice(0,s.kind===7?2:1);for(let o of targets)damageEnemy(o,s.dmg*.65,s.el,s.lv);}else if(s.el===0){let radius=30+14*s.lv;for(let i=0;i<16;i++){let a=i*Math.PI*2/16;fx.push({x:e.x,y:e.y,vx:Math.cos(a)*radius*3,vy:Math.sin(a)*radius*3,life:.32});}for(let other of enemy){if(!other.dead&&Math.hypot(other.x-e.x,other.y-e.y)<=radius)damageEnemy(other,s.dmg,s.el,s.lv);}}else damageEnemy(e,s.dmg,s.el,s.lv);break;}}}shots=shots.filter(s=>s.life>0);enemy=enemy.filter(e=>!e.dead);for(let e of enemy){let target=onlineRemoteTarget(e);let dx=target.x-e.x,dy=target.y-e.y,d=Math.hypot(dx,dy)||1;
 // Game-only steering: some zombies circle, others approach directly.
 if(e.side===undefined){e.side=Math.random()<.5?-1:1;e.phase=Math.random()*6.28;e.role=Math.random()<.42?1:0;e.turn=0;}
 let ux=dx/d,uy=dy/d, wave=Math.sin(t*.8+e.phase), flank=e.role&&d>55&&d<360 ? .85*e.side*(.65+.35*wave):0;
@@ -81,16 +87,16 @@ let blocked=(x,y)=>obstacles(x,y).some(b=>hit(x,y,e.type==='boss'?30:17,b));
 if(blocked(e.x+vx*22,e.y+vy*22)){
  let best=null;for(let a of [e.side*.7,-e.side*.7,e.side*1.4,-e.side*1.4,e.side*2.1,-e.side*2.1]){let xx=vx*Math.cos(a)-vy*Math.sin(a),yy=vx*Math.sin(a)+vy*Math.cos(a);if(!blocked(e.x+xx*24,e.y+yy*24)){best=[xx,yy];break;}}if(best){vx=best[0];vy=best[1];}else{vx=0;vy=0;}
 }
-if(e.type==='boss'&&e.dashState){continue;}e.angle=Math.atan2(vy,vx);e.slow=Math.max(0,(e.slow||0)-dt);let v=(e.slow>0?.55:1)*(42+Math.min(35,t*.35))*(e.type==='runner'?1.32:e.type==='elite'?.85:e.type==='boss'?1.35:1);let nx=e.x+vx*v*dt,ny=e.y+vy*v*dt;if(!blocked(nx,e.y))e.x=nx;if(!blocked(e.x,ny))e.y=ny;if(d<(e.type==='boss'?36:25)){if(target===player)hp=Math.max(0,hp-(e.type==='boss'?35:e.type==='elite'?25:18)*dt);else target.hp=Math.max(0,target.hp-(e.type==='boss'?35:e.type==='elite'?25:18)*dt);if(hp<=0){handleDown();break}}}kits=kits.filter(k=>{if(hp>0&&Math.hypot(k.x-player.x,k.y-player.y)<27){stock++;kitSound();return false}return true});hud()}
+e.angle=Math.atan2(vy,vx);e.slow=Math.max(0,(e.slow||0)-dt);let v=(e.slow>0?.55:1)*(e.type==='mutant'&&e.hp<e.maxHp*.5?1.7:1)*(42+Math.min(35,t*.35))*(e.type==='runner'?1.32:e.type==='elite'?.85:e.type==='boss'?.72:1);let nx=e.x+vx*v*dt,ny=e.y+vy*v*dt;if(!blocked(nx,e.y))e.x=nx;if(!blocked(e.x,ny))e.y=ny;if(d<(e.type==='boss'?36:25)){if(target===player)hp=Math.max(0,hp-(e.type==='boss'?35:e.type==='elite'?25:18)*dt);else target.hp=Math.max(0,target.hp-(e.type==='boss'?35:e.type==='elite'?25:18)*dt);if(hp<=0){handleDown();break}}}kits=kits.filter(k=>{if(hp>0&&Math.hypot(k.x-player.x,k.y-player.y)<27){stock++;kitSound();return false}return true});hud()}
 function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
 function circle(x,y,r,col){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
 function ellipse(x,y,rx,ry,col){ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()}
 function round(x,y,w,h,r,col){ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
 function shade(x,y,rx,ry){ellipse(x,y,rx,ry,'#111b2390')}
-function sprite(x,y,a,z,type,ally=false){ctx.save();ctx.translate(x,y);if(type==='boss')ctx.scale(1.65,1.65);shade(1,5,21,15);ctx.rotate(a);let step=mode==='play'?Math.sin(t*10+x*.04+y*.04)*2:0;
+function sprite(x,y,a,z,type,ally=false){ctx.save();ctx.translate(x,y);if(type==='boss')ctx.scale(1.65,1.65);shade(1,5,21,15);if(type==='shadow')ctx.globalAlpha=.55;ctx.rotate(a);let step=mode==='play'?Math.sin(t*10+x*.04+y*.04)*2:0;
 // Boots and legs, jacket, hands and head.
 round(-18+step,-12,11,8,4,'#202b32');round(-18-step,4,11,8,4,'#202b32');
-let g=ctx.createLinearGradient(-12,-15,8,15);let palette=type==='boss'?['#d0a0ef','#8149a7','#43235f']:type==='elite'?['#e99a81','#a74943','#592c31']:type==='runner'?['#e6c379','#a78336','#58481f']:z?['#82936c','#536e4b','#344b39']:['#5dabc3','#286483','#173c55'];g.addColorStop(0,palette[0]);g.addColorStop(.5,palette[1]);g.addColorStop(1,palette[2]);
+let g=ctx.createLinearGradient(-12,-15,8,15);let palette=specialTypes[type]?.palette||type==='boss'?['#d0a0ef','#8149a7','#43235f']:type==='elite'?['#e99a81','#a74943','#592c31']:type==='runner'?['#e6c379','#a78336','#58481f']:z?['#82936c','#536e4b','#344b39']:['#5dabc3','#286483','#173c55'];g.addColorStop(0,palette[0]);g.addColorStop(.5,palette[1]);g.addColorStop(1,palette[2]);
 ellipse(-3,0,14,16,g);round(-11,-9,9,18,3,z?'#454e3b':'#263e50');
 for(let k of [-1,1]){ellipse(5,k*11,8,5,z?'#667f55':'#397b9a');ellipse(11,k*10,5,4,z?'#a5b78a':'#dca982')}
 ellipse(5,0,10,10,z?'#9db185':'#e1ad86');ellipse(2,0,9,9,z?'#687c59':'#49382e');ellipse(-1,-3,4,4,z?'#82946c':'#68503b');
@@ -178,7 +184,7 @@ for(let k of [0,1]){let xx=b.x+6+k*(b.w-12);circle(xx,b.y+7,2,'#293b3b');circle(
 round(b.x+8,b.y+b.h-8,b.w-16,3,1,'#344440');
 for(let k=0;k<5;k++){let xx=b.x+15+k*12;rect(xx,b.y+b.h-15,5,2,'#89988a');}}
 for(let k of kits){shade(k.x,k.y+7,18,10);round(k.x-15,k.y-10,30,23,5,'#a63836');round(k.x-14,k.y-13,28,21,5,'#f1eee1');round(k.x-3,k.y-10,6,15,1,'#cf433b');round(k.x-8,k.y-5,16,5,1,'#cf433b');rect(k.x-8,k.y+9,16,2,'#d97764')}
-for(let e of enemy){if(e.type==='elite'){ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.angle);ctx.strokeStyle='#d2a45a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,22,0,Math.PI*2);ctx.stroke();ctx.restore()}sprite(e.x,e.y,e.angle,true,e.type);if(e.type==='boss'){let bw=66;round(e.x-bw/2,e.y-48,bw,7,3,'#24182d');round(e.x-bw/2+1,e.y-47,(bw-2)*e.hp/e.maxHp,5,2,'#c477ed');} if(e.type==='runner'){circle(e.x,e.y-22,3,'#f0b25d')}if(e.type==='normal'||e.type==='runner'||e.type==='elite'){let w=34,y=e.y-29;round(e.x-w/2,y,w,5,2,'#242222');round(e.x-w/2+1,y+1,(w-2)*Math.max(0,e.hp/e.maxHp),3,1,e.type==='runner'?'#f1c052':'#ef6059');}}
+for(let e of enemy){if(specialTypes[e.type]){ctx.save();ctx.strokeStyle=specialTypes[e.type].color;ctx.lineWidth=2;ctx.beginPath();ctx.arc(e.x,e.y,24,0,Math.PI*2);ctx.stroke();ctx.fillStyle=specialTypes[e.type].color;ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText(specialTypes[e.type].icon,e.x,e.y-32);ctx.restore();}if(e.type==='elite') {ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.angle);ctx.strokeStyle='#d2a45a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,22,0,Math.PI*2);ctx.stroke();ctx.restore()}sprite(e.x,e.y,e.angle,true,e.type);if(e.type==='boss'){let bw=66;round(e.x-bw/2,e.y-48,bw,7,3,'#24182d');round(e.x-bw/2+1,e.y-47,(bw-2)*e.hp/e.maxHp,5,2,'#c477ed');} if(e.type==='runner'){circle(e.x,e.y-22,3,'#f0b25d')}if(e.type==='normal'||e.type==='runner'||e.type==='elite'||specialTypes[e.type]){let w=34,y=e.y-29;round(e.x-w/2,y,w,5,2,'#242222');round(e.x-w/2+1,y+1,(w-2)*Math.max(0,e.hp/e.maxHp),3,1,e.type==='runner'?'#f1c052':'#ef6059');}}
 drawEnemyPowers();drawSupport();for(let s of shots){let a=Math.atan2(s.vy,s.vx);ctx.save();ctx.translate(s.x,s.y);ctx.rotate(a);drawProjectile(s);ctx.restore()}
 for(let p of fx)circle(p.x,p.y,2,'#e7c987');if(remoteDraw){sprite(remoteDraw.x,remoteDraw.y,remoteDraw.aim||0,false,undefined,true);circle(remoteDraw.x,remoteDraw.y-23,4,remoteDraw.hp>0?'#f6c36b':'#e55a50');}if(element>=0){ctx.save();ctx.strokeStyle=elements[element].color;ctx.lineWidth=2+elementLv*.4;ctx.beginPath();ctx.arc(player.x,player.y,21+elementLv,0,Math.PI*2);ctx.stroke();ctx.restore();}sprite(player.x,player.y,aim,false);if(hp<=0)circle(player.x,player.y-23,5,'#e55a50');if(flash>0&&weapon!==4){let x=player.x+Math.cos(aim)*33,y=player.y+Math.sin(aim)*33;
 ctx.save();ctx.globalCompositeOperation='screen';let glow=ctx.createRadialGradient(x,y,0,x,y,34);glow.addColorStop(0,'#fff3bacc');glow.addColorStop(.3,'#ffb44777');glow.addColorStop(1,'#ff8b2500');circle(x,y,34,glow);ctx.restore();circle(x,y,6,'#ffe6a0')}ctx.restore();
@@ -224,40 +230,11 @@ function ambience(){if(!sound||mode!=='play')return;let ac=audioReady();if(!ac||
 // Enemy powers: visible, dodgeable projectiles and delayed area attacks.
 let enemyShots=[],hazards=[],bossFans=[];
 function enemyPowerUpdate(dt){
+ eventUpdate(dt);eventHazards(dt);specialUpdate(dt);
  for(let e of enemy){
   if(e.dead)continue;
   let d=Math.hypot(player.x-e.x,player.y-e.y);
-  if(e.type==='boss'){
-   // A short, visible wind-up precedes each dash; direction locks at launch.
-   if(e.dashState){
-    e.dashTime-=dt;
-    if(e.dashState==='wind'&&e.dashTime<=0){e.dashState='run';e.dashTime=.48;e.dashHit=false;}
-    else if(e.dashState==='run'){
-     let nx=e.x+Math.cos(e.dashA)*430*dt,ny=e.y+Math.sin(e.dashA)*430*dt;
-     if(obstacles(nx,ny).some(b=>hit(nx,ny,30,b)))e.dashTime=0;
-     else {e.x=nx;e.y=ny;}
-     if(!e.dashHit&&Math.hypot(e.x-player.x,e.y-player.y)<39){hp=Math.max(0,hp-22);e.dashHit=true;hitSound();}
-     if(e.dashTime<=0){e.dashState=null;e.powerCD=2.1;}
-    }
-    continue;
-   }
-   if(e.bossSkill===undefined)e.bossSkill=0;
-   if(e.powerCD===undefined)e.powerCD=1.5;
-   e.powerCD-=dt;
-   if(e.powerCD<=0&&d<550){
-    let a=Math.atan2(player.y-e.y,player.x-e.x), skill=e.bossSkill++%4;
-    if(skill===0){e.dashState='wind';e.dashTime=.75;e.dashA=a;}
-    else if(skill===1){bossFans.push({x:e.x,y:e.y,a,life:.85});e.powerCD=3;}
-    else if(skill===2){
-     // Three marked impact zones, including one ahead of the player.
-     for(let i=0;i<3;i++){let off=(i-1)*65;hazards.push({x:player.x-Math.sin(a)*off,y:player.y+Math.cos(a)*off,life:1.3,max:1.3,r:46,burst:false});}e.powerCD=3.6;
-    }else{
-     // Radial volley with a visible warning ring.
-     hazards.push({x:e.x,y:e.y,life:.8,max:.8,r:45,burst:false,ring:true});e.powerCD=3.5;
-    }
-   }
-   continue;
-  }
+  if(specialTypes[e.type])continue;
   if(e.type==='normal' && wave<3)continue;
   if(e.powerCD===undefined)e.powerCD=1.5+Math.random()*2;
   e.powerCD-=dt;
@@ -282,16 +259,14 @@ function enemyPowerUpdate(dt){
   q.x+=q.vx*dt;q.y+=q.vy*dt;q.life-=dt;
   if(obstacles(q.x,q.y).some(b=>hit(q.x,q.y,4,b))){q.life=0;continue;}
   if(q.life>0&&remoteDraw&&remoteDraw.hp>0&&Math.hypot(q.x-remoteDraw.x,q.y-remoteDraw.y)<15){remoteDraw.hp=Math.max(0,remoteDraw.hp-q.dmg);q.life=0;}
-  if(q.life>0&&Math.hypot(q.x-player.x,q.y-player.y)<15){hp=Math.max(0,hp-q.dmg);q.life=0;hitSound();}
+  if(q.life>0&&Math.hypot(q.x-player.x,q.y-player.y)<15){hp=Math.max(0,hp-q.dmg);if(q.slow)playerSlow=1.8;q.life=0;hitSound();}
  }
  enemyShots=enemyShots.filter(q=>q.life>0);
- for(let h of hazards){h.life-=dt;if(h.life<=0&&!h.burst){h.burst=true;h.life=.35;if(h.ring){for(let i=0;i<16;i++){let a=i*Math.PI*2/16;enemyShots.push({x:h.x+Math.cos(a)*46,y:h.y+Math.sin(a)*46,vx:Math.cos(a)*210,vy:Math.sin(a)*210,life:2.4,kind:'fan',trail:[],dmg:13});}continue;}if(remoteDraw&&remoteDraw.hp>0&&Math.hypot(h.x-remoteDraw.x,h.y-remoteDraw.y)<h.r)remoteDraw.hp=Math.max(0,remoteDraw.hp-24);if(Math.hypot(h.x-player.x,h.y-player.y)<h.r){hp=Math.max(0,hp-24);hitSound();}}}
+ for(let h of hazards){h.life-=dt;if(h.life<=0&&!h.burst){h.burst=true;h.life=.35;if(remoteDraw&&remoteDraw.hp>0&&Math.hypot(h.x-remoteDraw.x,h.y-remoteDraw.y)<h.r)remoteDraw.hp=Math.max(0,remoteDraw.hp-24);if(Math.hypot(h.x-player.x,h.y-player.y)<h.r){hp=Math.max(0,hp-24);hitSound();}}}
  hazards=hazards.filter(h=>h.life>0);
  if(hp<=0&&mode==='play')handleDown();hud();
 }
 function drawEnemyPowers(){
- for(let e of enemy){if(e.type==='boss'&&e.dashState==='wind'){ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.dashA);ctx.fillStyle='rgba(255,55,65,.22)';ctx.fillRect(0,-34,215,68);ctx.strokeStyle='#ff5866';ctx.lineWidth=3;ctx.strokeRect(0,-34,215,68);ctx.restore();}}
-
  for(let f of bossFans){ctx.save();ctx.globalAlpha=.22;ctx.fillStyle='#ff344b';ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.arc(f.x,f.y,210,f.a-.72,f.a+.72);ctx.closePath();ctx.fill();ctx.globalAlpha=.8;ctx.strokeStyle='#ff5364';ctx.lineWidth=2;for(let i=-3;i<=3;i++){let a=f.a+i*.23;ctx.beginPath();ctx.moveTo(f.x+Math.cos(a)*35,f.y+Math.sin(a)*35);ctx.lineTo(f.x+Math.cos(a)*200,f.y+Math.sin(a)*200);ctx.stroke();}ctx.restore();}
 
  for(let q of enemyShots){let col=q.kind==='fan'?'#ff394c':q.kind==='beam'?'#ff5555':q.kind==='orb'?'#ffca45':'#7de7aa';
@@ -340,7 +315,7 @@ setInterval(onlinePoll,100);
 // Elemental cards: host selects shared upgrades; guest sees the same projectiles.
 let element=-1,elementLv=0,rateBoost=1,damageBoost=0,moveBoost=0;
 const elements=[{name:'Fogo',icon:'◆',color:'#ff7847',desc:'Explosão: área cresce por nível'},{name:'Gelo',icon:'❄',color:'#74d9ff',desc:'Tiros que desaceleram'},{name:'Raio',icon:'ϟ',color:'#ffe06a',desc:'Disparos rápidos'},{name:'Natureza',icon:'✿',color:'#8de06d',desc:'Cone: +1 projétil por nível'}];
-function damageEnemy(e,damage,el,lv){if(e.dead)return;if(el===1)e.slow=2+lv*.5;e.hp-=damage*(e.type==='boss'?power:1);if(e.hp>0){hitSound();return;}e.dead=true;kills++;gainXP(e.type==='boss'?8:1);saveBest();if(e.type==='boss'){boss=null;enemyShots=[];hazards=[];bossFans=[];spawn=2;bossKills++;unlockWeapon();kits.push({x:e.x,y:e.y});bossNotice=0;kitSound();}for(let i=0;i<7;i++){let a=i*6.283/7;fx.push({x:e.x,y:e.y,vx:Math.cos(a)*45,vy:Math.sin(a)*45,life:.24});}hitSound();}
+function damageEnemy(e,damage,el,lv){if(e.dead)return;if(el===1)e.slow=2+lv*.5;let guarded=enemy.some(g=>g.type==='guardian'&&!g.dead&&g!==e&&Math.hypot(g.x-e.x,g.y-e.y)<130);e.hp-=damage*(e.type==='boss'?power:1)*(guarded?.7:1);if(e.hp>0){hitSound();return;}e.dead=true;if(e.type==='volatile')hazards.push({x:e.x,y:e.y,life:.7,max:.7,r:55,burst:false});kills++;gainXP(e.type==='boss'?8:1);saveBest();if(e.type==='boss'){boss=null;enemyShots=[];hazards=[];bossFans=[];spawn=2;bossKills++;unlockWeapon();kits.push({x:e.x,y:e.y});bossNotice=0;kitSound();}for(let i=0;i<7;i++){let a=i*6.283/7;fx.push({x:e.x,y:e.y,vx:Math.cos(a)*45,vy:Math.sin(a)*45,life:.24});}hitSound();}
 function fireElement(){
 let i=element,l=elementLv,w=arsenal[weapon];
 // Separate fire rate and projectile speed for each element.
@@ -348,8 +323,51 @@ let n=w.n+(i===3?l:0),spread=w.spread+(i===3?.20*l:0);
 let speed=w.speed*([.75,.72,1.15,.85][i]);
 let delay=w.delay*([1.45,1.3,.68,1.35][i]);
 for(let k=0;k<n;k++){let a=aim+(n>1?(k/(n-1)-.5)*spread:0);shots.push({x:player.x+Math.cos(a)*24,y:player.y+Math.sin(a)*24,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:w.life*w.speed/speed,dmg:w.dmg+l+damageBoost,kind:weapon,el:i,lv:l});}
-fireCD=delay/(i===2?1+.18*l:1)/rateBoost;flash=.09;beep(i===1?800:450,.08);
+fireCD=delay/(i===2?1+.18*l:1)/rateBoost;if(weapon===8)fireCD*=Math.max(.45,1-(weaponSpin||0)*.08);flash=.09;beep(i===1?800:450,.08);
 }
 function drawCar(b){let x=b.x,y=b.y,w=b.w,h=b.h;round(x+5,y+7,w,h,8,'#1b252a99');round(x+4,y+8,w-8,h-16,10,'#252e31');round(x+9,y+5,w-18,h-10,9,'#89624e');round(x+13,y+9,w-26,h-18,8,'#a47c5b');round(x+27,y+12,35,h-24,5,'#47585b');rect(x+30,y+14,3,h-28,'#839596');rect(x+58,y+14,3,h-28,'#839596');for(let a of [15,62]){round(x+a,y+3,13,5,2,'#24292a');round(x+a,y+h-8,13,5,2,'#24292a');}rect(x+8,y+15,4,9,'#e1ad72');rect(x+8,y+h-24,4,9,'#e1ad72');rect(x+70,y+20,6,3,'#644c42');}
-player={x:0,y:0};menu('menu');function frame(now){let dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(mode==='play'&&onlineRole!=='guest'){update(dt);if(mode==='play')enemyPowerUpdate(dt);if(mode==='play'&&hp<=0&&remoteDraw&&remoteDraw.hp<=0)menu('over');ambience();}draw();requestAnimationFrame(frame)}requestAnimationFrame(frame);
+
+// Special enemy progression: one new archetype every five waves, after the boss.
+let weaponSpin=0;
+let playerSlow=0,eventTime=0,eventName='',eventEnd=0,eventHorde='';
+function eventUpdate(dt){
+ if(boss||wave<4)return;
+ eventTime+=dt;
+ if(eventTime<55)return;eventTime=0;
+ let options=['Apagão','Chuva ácida','Suprimentos','Tempestade elétrica'];
+ let available=Object.keys(specialTypes).filter(k=>wave>=specialTypes[k].wave);
+ if(available.length)options.push('Horda especial');
+ eventName=options[Math.floor(Math.random()*options.length)];eventEnd=t+12;eventHorde='';
+ if(eventName==='Horda especial')eventHorde=available[Math.floor(Math.random()*available.length)];
+ if(eventName==='Suprimentos'){let p=safeSpawn(player.x+110,player.y+80,18);if(p)kits.push(p);}
+ beep(620,.18);
+}
+function eventHazards(dt){
+ if(boss||t>=eventEnd)return;
+ if(eventName==='Chuva ácida'||eventName==='Tempestade elétrica'){
+  eventHazardCD-=dt;if(eventHazardCD<=0){eventHazardCD=1.8;let a=Math.random()*6.283,d=55+Math.random()*140;hazards.push({x:player.x+Math.cos(a)*d,y:player.y+Math.sin(a)*d,life:1.1,max:1.1,r:eventName==='Chuva ácida'?48:34,burst:false});}
+ }
+}
+let eventHazardCD=0;
+const specialTypes={
+ frost:{wave:6,name:'Congelante',icon:'❄',color:'#86e1ff',palette:['#b4efff','#508ca8','#28495d']},
+ mutant:{wave:11,name:'Mutante',icon:'M',color:'#d9a6ff',palette:['#c19ce8','#77499d','#422b58']},
+ guardian:{wave:16,name:'Guardião',icon:'G',color:'#f5d681',palette:['#f3da98','#a28a46','#5e502d']},
+ volatile:{wave:21,name:'Explosivo',icon:'!',color:'#ff8765',palette:['#ffb089','#c05a37','#673326']},
+ summoner:{wave:26,name:'Invocador',icon:'S',color:'#ee91d9',palette:['#efb0de','#a94b90','#602f58']},
+ shadow:{wave:31,name:'Sombrio',icon:'◈',color:'#b6b6e9',palette:['#a5a8d1','#585b86','#30334e']}
+};
+function specialHP(type){return ({normal:8,runner:12,elite:18,frost:14,mutant:32,guardian:24,volatile:12,summoner:22,shadow:16})[type]||8;}
+function chooseHordeType(roll){if(eventHorde&&t<eventEnd&&specialTypes[eventHorde]&&roll<.65)return eventHorde;let available=Object.keys(specialTypes).filter(k=>wave>=specialTypes[k].wave);if(available.length&&roll<.22)return available[Math.min(available.length-1,Math.floor(roll/.22*available.length))];let r=(roll-(available.length?.22:0))/(available.length?.78:1);return wave>=3&&r<.12?'elite':wave>=2&&r<.34?'runner':'normal';}
+function specialUpdate(dt){
+ for(let e of enemy){if(e.dead||!specialTypes[e.type])continue;
+ let d=Math.hypot(e.x-player.x,e.y-player.y);e.specialCD=(e.specialCD??2)-dt;
+ if(e.specialCD>0)continue;
+ if(e.type==='frost'&&d<230){let a=Math.atan2(player.y-e.y,player.x-e.x);enemyShots.push({x:e.x,y:e.y,vx:Math.cos(a)*145,vy:Math.sin(a)*145,life:2,kind:'ice',trail:[],dmg:8,slow:true});e.specialCD=4;}
+ else if(e.type==='volatile'&&d<65&&!e.armed){e.armed=true;hazards.push({x:e.x,y:e.y,life:.8,max:.8,r:60,burst:false});e.dead=true;e.specialCD=99;}
+ else if(e.type==='summoner'&&d<380&&enemy.length<45){let p=safeSpawn(e.x+45,e.y+35,20);if(p)enemy.push({x:p.x,y:p.y,angle:0,type:'normal',hp:8*2**bossKills,maxHp:8*2**bossKills});e.specialCD=7;}
+ else if(e.type==='shadow'){e.specialCD=3;}
+ }
+}
+player={x:0,y:0};menu('menu');function frame(now){let dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(mode==='play'&&onlineRole!=='guest'){update(dt);if(mode==='play')enemyPowerUpdate(dt);if(mode==='play'&&hp<=0&&remoteDraw&&remoteDraw.hp<=0)menu('over');ambience();}draw();if(mode==='play'&&t<eventEnd&&!boss){ctx.save();if(eventName==='Apagão'){ctx.fillStyle='rgba(8,12,25,.35)';ctx.fillRect(0,0,W,H);}ctx.textAlign='center';ctx.font='bold 14px system-ui';ctx.fillStyle='#ffe4a4';ctx.fillText('Evento: '+eventName+(eventHorde?' · '+specialTypes[eventHorde].name:''),W/2,82);ctx.restore();}requestAnimationFrame(frame)}requestAnimationFrame(frame);
 </script></html>
