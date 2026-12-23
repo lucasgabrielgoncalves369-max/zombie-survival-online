@@ -1,25 +1,4 @@
-ZOMBIE SURVIVAL — MULTIPLAYER EXPERIMENTAL
-
-Arquivos: index.html e server.py.
-Requer Python 3.9 ou superior. Sem bibliotecas extras.
-
-No computador ou servidor:
-1. Extraia o ZIP.
-2. Abra o terminal na pasta extraída.
-3. Execute: python server.py
-4. Abra http://localhost:8000 no navegador do computador.
-Para dois celulares na mesma rede Wi-Fi, use http://IP_DO_COMPUTADOR:8000
-em ambos os aparelhos (a rede e o firewall precisam permitir acesso).
-Para jogar pela internet, hospede o servidor Python em um serviço de hospedagem
-com endereço público HTTPS e porta configurada pela variável PORT. Não basta
-abrir o HTML diretamente no celular. Não há servidor público incluído.
-
-Um jogador cria a sala e compartilha o código de 6 dígitos. O outro entra.
-O anfitrião inicia. Máximo de 2 jogadores. O anfitrião simula a partida.
-O segundo jogador pode andar, atirar com pistola e recolher e usar kits.
-Melhorias, armas de chefes e ajuda de aliados são controladas pelo anfitrião.
-A partida depende da conexão e do aparelho do anfitrião. Se alguém sair ou
-ficar sem conexão por mais de 30 segundos, a sala é encerrada.
-Protótipo: não foi testado em dois aparelhos reais. Não é servidor público
-preparado para produção. Não exponha o servidor diretamente à internet sem
-proteções de hospedagem e limites de acesso.
+Zombie Survival 8.5
+Atualização: substitua index.html no repositório do GitHub e faça commit. O Render pode publicar automaticamente. server.py não mudou.
+Coop: chegue perto do colega caído e toque em Reviver colega. Custa 1 kit do jogador que revive e recupera 35 de vida. Se ambos caírem, fim de jogo.
+Cada kit cura 35 de vida. Armas mais rápidas e fortes. Teste online com dois jogadores ainda necessário.
