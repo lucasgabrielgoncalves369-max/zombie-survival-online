@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Zombie Survival 8.8 — Ondas</title><style>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Zombie Survival — Visual 9.1</title><style>
 *{box-sizing:border-box;touch-action:none;-webkit-tap-highlight-color:transparent}body{margin:0;background:#151b1a;color:#fff;font:16px system-ui,sans-serif;display:grid;place-items:center;height:100dvh;overflow:hidden}#game{width:min(100%,740px);height:100%;max-height:950px;background:linear-gradient(155deg,#303c3b,#1c2628);padding:12px;display:flex;flex-direction:column;gap:8px;position:relative}#hud{display:flex;justify-content:space-between;align-items:center;font-size:15px}#life{height:12px;background:#414b48;width:140px;border-radius:4px;overflow:hidden}#hp{height:100%;background:#74dc91}small{color:#e7c785}button{background:#3d4946;color:white;border:0;border-radius:14px;padding:11px;font-weight:700;font-size:15px;cursor:pointer}canvas{display:block;width:100%;flex:1;min-height:0;background:#505556;border-radius:12px}#controls{display:flex;justify-content:space-between;align-items:center;padding:4px 7%;height:clamp(100px,22vh,180px)}#joy,#fire{width:clamp(82px,25vw,145px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;user-select:none}#joy{border:2px solid #82918b;background:#35413d}#knob{width:36%;aspect-ratio:1;background:#a6c5ad;border-radius:50%;pointer-events:none}#fire{background:#a83e36;border:2px solid #f4a493;text-align:center;font-weight:bold;color:white}#fire span{font-size:12px;font-weight:400;color:#ffd8cf}#tools{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}#tools button{font-size:13px;padding:10px}button:disabled{opacity:.45}#overlay{position:absolute;inset:0;background:linear-gradient(145deg,#273537f8,#172224fa);display:flex;align-items:center;justify-content:center;z-index:2;padding:22px;text-align:center;border-radius:14px}#overlay[hidden]{display:none}#panel{max-width:370px;width:100%}#panel button{display:block;width:100%;margin:9px 0}h1{font-size:32px;margin:0 0 8px}p{line-height:1.5;color:#d3dfd7}.primary{background:linear-gradient(135deg,#549d70,#33754f);box-shadow:0 3px 10px #0004}button{box-shadow:inset 0 1px 0 #ffffff20,0 2px 5px #0003}#joy{box-shadow:inset 0 0 18px #17211f88,0 2px 8px #0004}#knob{background:radial-gradient(circle at 35% 30%,#d0e3ce,#83aa92)}#fire{background:radial-gradient(circle at 35% 30%,#d35a4a,#92362f);box-shadow:inset 0 0 12px #6d242c88,0 3px 8px #0005}body.land #game{width:100%;max-width:none;height:100%;display:grid;grid-template-columns:110px 1fr 110px;grid-template-rows:auto 1fr auto}body.land #hud{grid-column:1/4}body.land canvas{grid-column:2;grid-row:2;height:100%}body.land #controls{display:contents}body.land #joy{grid-column:1;grid-row:2;align-self:center;width:100%}body.land #fire{grid-column:3;grid-row:2;align-self:center;width:100%}body.land #tools{grid-column:1/4;grid-row:3} @media(max-height:480px){#game{padding:6px;gap:4px}#hud{font-size:12px}#controls{height:90px}#tools button{padding:6px}#panel h1{font-size:22px}#panel button{margin:4px 0;padding:7px}}
 #fire{background:radial-gradient(circle at 35% 30%,#a64e43,#652b2b);overflow:hidden}#fireKnob{width:43%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#ffb09a,#c64a3d);color:#fff1d9;font-size:clamp(20px,5vw,36px);box-shadow:0 2px 6px #481a1a99;pointer-events:none;transform-origin:center}#fire::before{content:'ATIRAR';position:absolute;bottom:5%;font-size:10px;letter-spacing:1px;color:#ffd8cf;pointer-events:none}#fire.active{box-shadow:inset 0 0 15px #ffad65,0 0 10px #ed7655}#joy,#fire{touch-action:none}#game{background:linear-gradient(145deg,#263632,#131e22)}#hud{padding:8px 10px;border-radius:12px;background:#172323b8;border:1px solid #61746b55}#life{margin:4px 0}#hp{background:linear-gradient(90deg,#58ac72,#a4e3a0)}#tools button{border:1px solid #83948655}.ready{border:2px solid #ff4545!important;box-shadow:0 0 10px #ff3434!important}#upgrade.ready::after{content:" ●";color:#ff4545}#overlay{backdrop-filter:blur(4px)}#panel h1{letter-spacing:-1px;color:#f1e7d1}#panel small{letter-spacing:1px}#joy,#fire{transition:box-shadow .12s}canvas{border:1px solid #82918b66} .elementGrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}.elementGrid button{margin:2px!important;border:1px solid var(--el);background:#263338}.elementGrid small{display:block;font-size:11px;color:#ddd}.elementGrid b{color:var(--el)}#panel{max-height:90%;overflow:auto;touch-action:pan-y}#panel button{touch-action:manipulation}</style><div id="game"><div id="hud"><div><b id="kills">KILLS: 0</b><div id="life"><div id="hp"></div></div><small id="level">Nível de perigo: 1</small></div><div style="text-align:right"><span id="clock">Tempo: 0s</span><br><button id="pause">Ⅱ Pausa</button></div></div><div id="weaponLabel" style="font-size:13px;color:#f1d69b;text-align:center">Pistola</div><canvas id="view"></canvas><div id="controls"><div id="joy"><div id="knob"></div></div><div id="fire" aria-label="Joystick de tiro"><div id="fireKnob">➤</div></div></div><div id="tools"><button id="call">☷ Pedir ajuda</button><button id="upgrade">★ Melhorias</button><button id="revive" hidden>✚ Reviver</button><button id="med">✚ Usar kit (0/3)</button><button id="sound">Som: ligado</button><button id="screen">Tela: auto</button></div><div id="overlay"><div id="panel"></div></div></div><script>
 const $=id=>document.getElementById(id), c=$('view'), ctx=c.getContext('2d');let W=1,H=1,mode='menu',screen=0,sound=true,audio,player,enemy=[],shots=[],kits=[],blocks=[],t=0,kills=0,hp=100,stock=0,spawn=0,fireCD=0,move={x:0,y:0},aim=0,fire=false,joyId=null,fireId=null,last=0,worldSeed=0;
@@ -87,22 +87,63 @@ function circle(x,y,r,col){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,Mat
 function ellipse(x,y,rx,ry,col){ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()}
 function round(x,y,w,h,r,col){ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
 function shade(x,y,rx,ry){ellipse(x,y,rx,ry,'#111b2390')}
-function sprite(x,y,a,z,type,ally=false){ctx.save();ctx.translate(x,y);if(type==='boss')ctx.scale(1.65,1.65);shade(1,5,21,15);ctx.rotate(a);let step=mode==='play'?Math.sin(t*10+x*.04+y*.04)*2:0;
-// Boots and legs, jacket, hands and head.
-round(-18+step,-12,11,8,4,'#202b32');round(-18-step,4,11,8,4,'#202b32');
-let g=ctx.createLinearGradient(-12,-15,8,15);let palette=type==='boss'?['#d0a0ef','#8149a7','#43235f']:type==='elite'?['#e99a81','#a74943','#592c31']:type==='runner'?['#e6c379','#a78336','#58481f']:z?['#82936c','#536e4b','#344b39']:['#5dabc3','#286483','#173c55'];g.addColorStop(0,palette[0]);g.addColorStop(.5,palette[1]);g.addColorStop(1,palette[2]);
-ellipse(-3,0,14,16,g);round(-11,-9,9,18,3,z?'#454e3b':'#263e50');
-for(let k of [-1,1]){ellipse(5,k*11,8,5,z?'#667f55':'#397b9a');ellipse(11,k*10,5,4,z?'#a5b78a':'#dca982')}
-ellipse(5,0,10,10,z?'#9db185':'#e1ad86');ellipse(2,0,9,9,z?'#687c59':'#49382e');ellipse(-1,-3,4,4,z?'#82946c':'#68503b');
-if(!z){if(weapon===0||ally){round(12,-4,15,8,2,'#1b252c');round(17,-3,13,5,1,'#66757a');rect(27,-2,5,4,'#b3bfc1');rect(16,-3,6,1,'#d0d7d1')}else drawWeapon();}else{circle(10,-4,1.5,'#e4d5a0');circle(10,4,1.5,'#e4d5a0');round(-10,-13,6,3,1,'#a1aa79')}
-// Fine costume and face detailing, entirely cosmetic.
-ctx.save();ctx.globalAlpha=.65;
-round(-13,-10,3,20,1,'#1b2830');round(-9,-7,5,5,1,z?'#9da777':'#91b8c5');
-round(-9,3,5,5,1,z?'#424d38':'#304c5a');
-for(let k of [-1,1]){round(1,k*12-1,7,2,1,z?'#a5ad80':'#80aabd');}
-if(z){circle(11,-4,2.5,'#26352b');circle(11,4,2.5,'#26352b');circle(11,-4,1.1,'#ffe6a0');circle(11,4,1.1,'#ffe6a0');round(0,-6,4,2,1,'#b6b78e');}
-else{round(18,-3,7,1,1,'#e0e8df');round(-6,-12,4,4,1,'#b6c8ca');}
-ctx.restore();ctx.restore()}
+// Procedural sprite atlas: eight facing directions, four walk frames.
+// Render once per appearance; reuse the cached images during gameplay.
+const spriteAtlas=new Map();
+function makeActor(kind,dir,frame,ally){
+ const canvas=document.createElement('canvas');canvas.width=128;canvas.height=128;
+ const c=canvas.getContext('2d');c.translate(64,64);c.scale(2,2);c.rotate(dir*Math.PI/4);
+ const zombie=kind!=='hero',boss=kind==='boss',elite=kind==='elite',runner=kind==='runner';
+ const skin=zombie?'#879579':'#d0a17f', light=zombie?'#b4bca0':'#e7bb98';
+ const cloth=boss?'#65406c':elite?'#71483c':runner?'#766142':zombie?'#4c5945':ally?'#455b6c':'#394c50';
+ const hi=boss?'#a77b9e':elite?'#ae7862':runner?'#aa8d60':zombie?'#829174':'#788b86';
+ const dark='#202a2b', step=[0,2.5,0,-2.5][frame];
+ function oval(x,y,rx,ry,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill()}
+ function poly(points,col){c.fillStyle=col;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill()}
+ function box(x,y,w,h,r,col){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+ oval(2,5,22,15,'#10191c55');oval(1,3,19,13,'#10191c55');
+ for(const s of [-1,1]){
+  const f=step*s;
+  box(-19+f,s*7-4,12,8,3,'#171e22');box(-18+f,s*7-3,8,3,1,'#58615d');
+  box(-13+f,s*7-4,11,8,3,cloth);box(-12+f,s*7-3,6,2,1,hi);
+ }
+ oval(-2,0,14,16,dark);oval(-2,-1,13,14,cloth);
+ poly([[-13,-8],[-4,-13],[6,-9],[9,0],[4,11],[-11,10]],hi);
+ poly([[-12,-7],[-5,-9],[3,-7],[5,8],[-9,9]],cloth);
+ if(!zombie){
+  box(-13,-9,8,18,3,'#29383b');box(-12,-8,6,14,2,'#596864');
+  box(-11,-6,4,4,1,'#87948b');box(-11,2,4,4,1,'#344340');
+  poly([[-5,-12],[-2,-12],[5,10],[2,12]],'#242d2d');
+  box(0,-5,5,8,1,'#9a9278');
+ }else{
+  poly([[-10,-10],[-5,-8],[-8,-4],[-12,-5]],'#a0a28a');
+  poly([[-5,7],[1,5],[3,11],[-2,12]],'#343c32');
+ }
+ for(const s of [-1,1]){
+  oval(3,s*11,7,5,dark);oval(3,s*11-1,6,4,hi);
+  oval(9,s*9,6,3,cloth);oval(13,s*7,4,3,skin);
+  oval(13,s*7-1,2,1,light);
+ }
+ oval(6,0,10,10,'#30332c');oval(7,-1,8,8,skin);
+ oval(10,-2,5,5,light);
+ if(zombie){oval(3,-2,7,8,'#454c40');poly([[7,-6],[12,-4],[10,-1],[6,-3]],'#62694f');}
+ else{oval(4,-1,8,9,'#282b29');oval(3,-4,5,4,'#48483e');}
+ return canvas;
+}
+function sprite(x,y,a,z,type,ally=false){
+ const kind=z?(type||'normal'):'hero';
+ const dir=((Math.round(a/(Math.PI/4))%8)+8)%8;
+ const frame=mode==='play'?Math.floor(t*9+x*.015+y*.015)%4:0;
+ const f=(frame+4)%4,key=kind+'|'+dir+'|'+f+'|'+ally;
+ let img=spriteAtlas.get(key);
+ if(!img){img=makeActor(kind,dir,f,ally);spriteAtlas.set(key,img);}
+ ctx.save();ctx.translate(x,y);if(type==='boss')ctx.scale(1.65,1.65);
+ ctx.drawImage(img,-32,-32,64,64);
+ if(!z){ctx.rotate(dir*Math.PI/4);
+ if(weapon===0||ally){round(12,-4,15,8,2,'#20292d');round(16,-3,13,5,1,'#748184');rect(17,-3,8,1,'#b7c0b8');}
+ else drawWeapon();}
+ ctx.restore();
+}
 const zones=[['Centro urbano','#42494d','#858b84','#303a40','#4c5957'],['Bairro industrial','#494039','#827765','#39332f','#68594b'],['Zona contaminada','#35473d','#72856b','#283c33','#50684d'],['Distrito noturno','#343b55','#727d97','#252c43','#505b77'],['Área de quarentena','#504047','#907c7b','#392c35','#72575e']];
 let zoneNotice=0,zoneLast=0;
 function zone(){return Math.floor(kills/20)%zones.length}
